@@ -1,42 +1,35 @@
-import { ref, readonly } from "vue";
-import { useIntersectionObserver } from "@vueuse/core";
+import { useEventListener, useResizeObserver } from "@vueuse/core";
 
-export const SECTION_IDS = [
-  "hero",
-  "about",
-  "projects",
-  "experience",
-  "skills",
-  "writing",
-  "architecture",
-  "contact",
-] as const;
-
-export type SectionId = (typeof SECTION_IDS)[number];
-
-const activeSection = ref<SectionId>("hero");
+const sectionIds = ["hero", "projects", "experience", "writing", "contact"] as const;
 
 export function useActiveSection() {
-  function observeSections() {
-    SECTION_IDS.forEach((id) => {
-      const el = document.getElementById(id);
-      if (!el) return;
+  const route = useRoute();
+  const activeSection = ref<(typeof sectionIds)[number]>("hero");
 
-      useIntersectionObserver(
-        el,
-        ([{ isIntersecting }]) => {
-          if (isIntersecting) {
-            activeSection.value = id;
-          }
-        },
-        { threshold: 0.3, rootMargin: "-80px 0px 0px 0px" },
-      );
-    });
+  function update() {
+    if (route.path !== "/") return;
+
+    // Contact can be too short to scroll all the way up to the header.
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+      activeSection.value = "contact";
+      return;
+    }
+
+    const threshold = Math.max(90, window.innerHeight * 0.2);
+    activeSection.value =
+      sectionIds.findLast((id) => {
+        const section = document.getElementById(id);
+        return section && section.getBoundingClientRect().top <= threshold;
+      }) ?? "hero";
   }
 
-  return {
-    activeSection: readonly(activeSection),
-    observeSections,
-    SECTION_IDS,
-  };
+  useEventListener("scroll", update, { passive: true });
+  useEventListener("resize", update);
+  onMounted(() => {
+    update();
+    useResizeObserver(document.body, update);
+  });
+  watch(() => route.path, update, { flush: "post" });
+
+  return { activeSection: readonly(activeSection) };
 }

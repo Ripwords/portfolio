@@ -1,12 +1,17 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "vue-sonner/style.css";
+@import "@fontsource-variable/newsreader/standard.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/space-grotesk";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", monospace;
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", monospace;
+  --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -46,85 +51,46 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* ============================================================
-   PAPER — light mode. Warm off-white base, near-black ink,
-   a single clay accent. Near-monochrome; whitespace does the work.
-   ============================================================ */
+/* Paper and ink */
 :root {
-  --background: oklch(0.938 0.008 80); /* #efece4 warm paper */
-  --foreground: oklch(0.18 0 0); /* #141414 ink */
-  --card: oklch(0.905 0.009 82); /* #e6e2d8 */
-  --card-foreground: oklch(0.18 0 0);
-  --popover: oklch(0.955 0.006 82);
-  --popover-foreground: oklch(0.18 0 0);
-  /* Clay — the only chromatic color */
-  --primary: oklch(0.63 0.13 40); /* #cf6a4a */
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.9 0.008 82);
-  --secondary-foreground: oklch(0.18 0 0);
-  --muted: oklch(0.9 0.008 82);
-  --muted-foreground: oklch(0.44 0.01 60); /* ~#57534e, AA on paper */
-  --accent: oklch(0.88 0.01 82);
-  --accent-foreground: oklch(0.18 0 0);
-  --destructive: oklch(0.55 0.2 27);
-  --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.18 0 0 / 0.14); /* hairline ink */
-  --input: oklch(0.18 0 0 / 0.2);
-  --ring: oklch(0.63 0.13 40);
-  /* Monochrome + clay data ramp */
-  --chart-1: oklch(0.63 0.13 40);
-  --chart-2: oklch(0.5 0.02 60);
-  --chart-3: oklch(0.62 0.015 70);
-  --chart-4: oklch(0.72 0.09 45);
-  --chart-5: oklch(0.4 0.01 60);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.92 0.008 82);
-  --sidebar-foreground: oklch(0.18 0 0);
-  --sidebar-primary: oklch(0.63 0.13 40);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.88 0.01 82);
-  --sidebar-accent-foreground: oklch(0.18 0 0);
-  --sidebar-border: oklch(0.18 0 0 / 0.12);
-  --sidebar-ring: oklch(0.63 0.13 40);
+  --background: #faf8f4;
+  --foreground: #272627;
+  --muted-foreground: #515054;
+  --primary: #37383f;
+  --card: #fffdfa;
+  --border: #35323938;
+  --pond: #dee5eb;
+  --clay: #9b462f;
+  --destructive: #a13434;
+  --serif: "Newsreader Variable", Georgia, serif;
+  --radius: 0.375rem;
 }
-
-/* ============================================================
-   INK — dark mode. Deep desaturated slate, off-white text,
-   the clay accent lifted for contrast.
-   ============================================================ */
 .dark {
-  --background: oklch(0.19 0.01 265); /* #101216 slate */
-  --foreground: oklch(0.96 0.004 265); /* #f2f4f8 */
-  --card: oklch(0.23 0.012 265); /* #171a20 */
-  --card-foreground: oklch(0.96 0.004 265);
-  --popover: oklch(0.22 0.012 265);
-  --popover-foreground: oklch(0.96 0.004 265);
-  --primary: oklch(0.72 0.11 42); /* #e08865 lifted clay */
-  --primary-foreground: oklch(0.16 0.01 265); /* #0b0d11 */
-  --secondary: oklch(0.26 0.014 265);
-  --secondary-foreground: oklch(0.96 0.004 265);
-  --muted: oklch(0.26 0.014 265);
-  --muted-foreground: oklch(0.76 0.015 265); /* ~#aeb6c2, AA on slate */
-  --accent: oklch(0.28 0.015 265);
-  --accent-foreground: oklch(0.96 0.004 265);
-  --destructive: oklch(0.6 0.19 25);
-  --destructive-foreground: oklch(0.96 0.004 265);
-  --border: oklch(1 0 0 / 0.1);
-  --input: oklch(1 0 0 / 0.14);
-  --ring: oklch(0.72 0.11 42);
-  --chart-1: oklch(0.72 0.11 42);
-  --chart-2: oklch(0.8 0.02 265);
-  --chart-3: oklch(0.68 0.02 265);
-  --chart-4: oklch(0.78 0.08 45);
-  --chart-5: oklch(0.55 0.015 265);
-  --sidebar: oklch(0.21 0.011 265);
-  --sidebar-foreground: oklch(0.96 0.004 265);
-  --sidebar-primary: oklch(0.72 0.11 42);
-  --sidebar-primary-foreground: oklch(0.16 0.01 265);
-  --sidebar-accent: oklch(0.28 0.015 265);
-  --sidebar-accent-foreground: oklch(0.96 0.004 265);
-  --sidebar-border: oklch(1 0 0 / 0.1);
-  --sidebar-ring: oklch(0.72 0.11 42);
+  color-scheme: dark;
+  --background: #1c1c1e;
+  --foreground: #f6f5f2;
+  --muted-foreground: #d0cfd2;
+  --primary: #f4ede7;
+  --card: #262629;
+  --border: #ecebee40;
+  --pond: #39404b;
+  --clay: #f3ac91;
+  --destructive: #ff9999;
+}
+:root,
+.dark {
+  --primary-foreground: var(--background);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --secondary: color-mix(in srgb, var(--foreground) 6%, var(--background));
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --accent: color-mix(in srgb, var(--foreground) 10%, var(--background));
+  --accent-foreground: var(--foreground);
+  --destructive-foreground: var(--background);
+  --input: color-mix(in srgb, var(--foreground) 52%, transparent);
+  --ring: var(--foreground);
 }
 
 @layer base {
@@ -308,5 +274,204 @@
 
   .surface-hover:hover {
     transform: none;
+  }
+}
+
+.wrap {
+  width: min(84%, 1160px);
+  margin-inline: auto;
+}
+button,
+a {
+  cursor: pointer;
+}
+a:hover {
+  color: var(--muted-foreground);
+}
+:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 4px;
+}
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(420px, 37vw, 532px);
+  isolation: isolate;
+  background: var(--background);
+  overflow: hidden;
+}
+.intro {
+  width: min(53%, 560px);
+  padding: clamp(36px, calc(10vw - 48px), 68px) 0;
+}
+
+.hero h1 {
+  font: 430 clamp(72px, 6.3vw, 90px)/1 var(--serif);
+  letter-spacing: -0.055em;
+  word-spacing: 0.06em;
+  margin: 0 0 22px -0.018em;
+}
+.intro p {
+  font-size: clamp(16px, 1.24vw, 18px);
+  line-height: 1.7;
+  margin-top: 16px;
+  text-wrap: pretty;
+}
+.intro a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--clay);
+  text-underline-offset: 0.2em;
+}
+.intro a:hover {
+  color: var(--clay);
+}
+.chapter {
+  border-top: 1px solid var(--border);
+  padding-block: clamp(52px, 5vw, 80px);
+}
+#projects {
+  padding-top: clamp(32px, 3.2vw, 48px);
+}
+.wrap h2 {
+  font: 430 clamp(36px, 3.2vw, 48px)/1.06 var(--serif);
+  letter-spacing: -0.045em;
+}
+section,
+main {
+  scroll-margin-top: 80px;
+}
+.filters {
+  display: flex;
+  gap: 26px;
+}
+.filters button {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  padding-block: 8px;
+  border-bottom: 1px solid transparent;
+}
+.filters [aria-pressed="true"] {
+  color: var(--clay);
+  border-color: currentColor;
+}
+.filters button:hover {
+  color: var(--foreground);
+}
+button:enabled:active,
+a:active {
+  opacity: 0.72;
+}
+dialog button:hover {
+  background: var(--accent);
+}
+dialog a,
+#contact a,
+footer a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.work {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.1fr 1.8fr auto;
+  align-items: baseline;
+  gap: 6%;
+  text-align: left;
+  border-top: 1px solid var(--border);
+  padding-block: 30px;
+}
+.work-title {
+  display: block;
+  font: 480 clamp(24px, 2vw, 30px)/1.15 var(--serif);
+  letter-spacing: -0.035em;
+  margin-bottom: 6px;
+}
+.work-copy {
+  font-size: 1rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .work:hover .work-title {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
+  }
+}
+@media (max-width: 767px) {
+  .work {
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+    padding-block: 24px;
+  }
+  .work-copy {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+}
+dialog {
+  color: var(--foreground);
+  background: var(--background);
+  border-radius: 6px;
+  margin: auto;
+  width: min(94%, 860px);
+  max-height: 88dvh;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #121210aa;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog.wide {
+  width: min(94%, 1100px);
+}
+dialog article p {
+  max-width: 72ch;
+}
+dialog p {
+  line-height: 1.65;
+}
+@media (max-width: 1020px) {
+  .wrap {
+    width: 90%;
+  }
+  .intro {
+    width: 48%;
+  }
+}
+@media (max-width: 767px) {
+  .filters {
+    gap: 20px;
+  }
+  .filters button {
+    font-size: 13px;
+  }
+  .hero {
+    flex-direction: column-reverse;
+    min-height: 0;
+  }
+  .intro {
+    width: 100%;
+    max-width: 500px;
+    padding: 46px 0 38px;
+  }
+  .hero h1 {
+    font-size: clamp(58px, 17vw, 88px);
+    margin: 0 0 20px;
+  }
+  .chapter {
+    padding-block: 42px;
+  }
+}
+
+.work .iconify {
+  font-size: 20px;
+}
+@media (min-width: 768px) and (max-width: 950px) {
+  .intro {
+    width: 52%;
   }
 }

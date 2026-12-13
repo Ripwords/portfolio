@@ -1,87 +1,41 @@
-<script lang="ts" setup>
-import { useActiveSection } from "~/composables/useActiveSection";
-
-const { observeSections } = useActiveSection();
-const colorMode = useColorMode();
-
-// The snake SVG ships in a light + dark variant — pick to match the mode so it
-// reads correctly in both Paper and Ink.
-const contributionSnake = computed(() =>
-  colorMode.value === "dark"
-    ? "https://raw.githubusercontent.com/Ripwords/Ripwords/output/github-contribution-grid-snake-dark.svg"
-    : "https://raw.githubusercontent.com/Ripwords/Ripwords/output/github-contribution-grid-snake.svg",
-);
-
+<script setup lang="ts">
+import { socialLinks } from "~/lib/nav-links";
 useSeoMeta({
-  title: "JJ Teoh — Software Developer",
+  ogImage: "https://jjteoh.com/img/koi-preview.webp",
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  title: "Backend Team Lead",
   description:
-    "Software developer building complex AI systems, SDKs, self-hosted products, distributed infrastructure, and full-stack platforms.",
-});
-
-onMounted(() => {
-  observeSections();
+    "I’m JJ Teoh, backend team lead at Studio20 in Kuala Lumpur. Here are my projects, open source software and photos of the night sky.",
 });
 </script>
-
 <template>
   <div>
     <SectionHero />
-    <SectionAbout />
-
-    <ShaderDivider />
-    <SectionProjects />
-
-    <ShaderDivider />
-    <SectionExperience />
-    <SectionSkills />
-
-    <ShaderDivider />
-    <SectionWriting />
-    <SectionArchitecture />
-
-    <ShaderDivider />
-    <div
-      v-motion
-      :initial="{ opacity: 0, y: 24 }"
-      :visible-once="{ opacity: 1, y: 0 }"
-      :duration="800"
-      class="container mx-auto px-4 max-w-6xl py-12"
-    >
-      <div class="surface rounded-2xl p-5 sm:p-7">
-        <p class="eyebrow mb-4">Contribution activity</p>
-        <ClientOnly>
-          <img
-            alt="GitHub contribution grid snake animation"
-            :src="contributionSnake"
-            class="w-full opacity-80 grayscale dark:opacity-90"
-          />
-          <template #fallback>
-            <div class="h-24 w-full animate-pulse rounded-lg bg-accent/40" />
-          </template>
-        </ClientOnly>
-      </div>
-    </div>
-
-    <ShaderDivider />
-    <section id="contact" class="py-16 md:py-24">
-      <div class="container mx-auto px-4 max-w-6xl">
-        <SectionHeading
-          title="Contact"
-          lede="Have a system to build, a product to polish, or a technical problem that needs a reliable path forward?"
-        />
+    <div class="wrap">
+      <SectionProjects />
+      <SectionExperience />
+      <SectionWriting />
+      <section id="contact" class="chapter grid gap-8 md:grid-cols-2">
+        <div>
+          <h2>Contact</h2>
+          <a
+            class="inline-flex items-center gap-2 mt-5 text-xl underline underline-offset-4"
+            href="mailto:contact@jjteoh.com"
+            >contact@jjteoh.com</a
+          >
+          <div class="flex flex-wrap gap-5 text-sm mt-8">
+            <a v-for="link in socialLinks" :key="link.to" :href="link.to">{{ link.label }}</a>
+          </div>
+        </div>
         <ContactForm />
-      </div>
-    </section>
-
-    <footer class="border-t border-border py-8">
-      <div
-        class="container mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-xs text-muted-foreground sm:flex-row"
-      >
-        <p class="font-mono tracking-wide">© {{ new Date().getFullYear() }} JJ Teoh</p>
-        <p class="font-mono tracking-wide">
-          Built with Nuxt. Photographs shot through my telescope.
-        </p>
-      </div>
-    </footer>
+      </section>
+      <footer class="py-8 flex items-center justify-between border-t text-sm">
+        <span>© {{ new Date().getFullYear() }} JJ Teoh</span>
+        <a href="#main" class="flex items-center gap-2"
+          >Back to top <Icon name="lucide:arrow-up"
+        /></a>
+      </footer>
+    </div>
   </div>
 </template>
