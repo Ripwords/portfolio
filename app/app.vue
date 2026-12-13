@@ -33,10 +33,8 @@ onMounted(() => {
     <Toaster />
     <NuxtRouteAnnouncer />
     <NavBar />
-    <!-- Main content with bottom padding for tab bar -->
-    <main id="main" class="relative z-10 pb-24 sm:pb-0">
+    <main id="main" class="relative z-10 pt-20">
       <NuxtPage />
     </main>
-    <NavMobile />
   </div>
 </template>

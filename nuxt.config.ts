@@ -14,10 +14,7 @@ export default defineNuxtConfig({
     plugins: [tailwindcss()],
     optimizeDeps: {
       include: [
-        "@vue/devtools-core",
-        "@vue/devtools-kit",
         "vue-sonner",
-        "@vee-validate/zod",
         "zod",
         "vee-validate",
         "class-variance-authority",
@@ -27,14 +24,13 @@ export default defineNuxtConfig({
         "three",
         "@tresjs/cientos",
         "@tresjs/core",
-        "@unhead/schema-org/vue",
       ],
     },
     build: {
       sourcemap: false,
     },
   },
-  devtools: { enabled: true },
+  devtools: { enabled: false },
   css: ["~/assets/css/main.css"],
   shadcn: {
     prefix: "",
@@ -42,17 +38,17 @@ export default defineNuxtConfig({
   },
   colorMode: {
     classSuffix: "",
-    preference: "system",
-    fallback: "dark",
+    preference: "light",
+    fallback: "light",
   },
   app: {
     head: {
       htmlAttrs: {
         lang: "en",
       },
-      charset: "utf-8",
       // viewport-fit=cover so env(safe-area-inset-*) resolves on notched iOS devices
       viewport: "width=device-width, initial-scale=1, viewport-fit=cover",
+      link: [{ rel: "icon", href: "/favicon.ico" }],
       meta: [
         {
           name: "google-site-verification",
@@ -68,6 +64,11 @@ export default defineNuxtConfig({
     },
   },
   security: {
+    // Use the plugin path since Vite 8 ignores the esbuild logger option.
+    removeLoggers:
+      process.env.NODE_ENV === "production"
+        ? { consoleType: ["log", "warn", "error", "info", "debug"] }
+        : false,
     headers: {
       contentSecurityPolicy: {
         "script-src": ["'self'", "'unsafe-inline'", "'wasm-unsafe-eval'", "https:"],
@@ -82,6 +83,8 @@ export default defineNuxtConfig({
             tokensPerInterval: 100,
           },
   },
+  seo: { automaticTwitterTags: false },
+  ogImage: { enabled: false },
   site: {
     url: "https://jjteoh.com",
     name: "JJ Teoh",
@@ -91,33 +94,12 @@ export default defineNuxtConfig({
   },
   router: {
     options: {
-      scrollBehaviorType: "smooth",
-    },
-  },
-  fonts: {
-    families: [
-      {
-        name: "Playfair Display",
-        provider: "google",
-        weights: [400, 500, 600, 700, 800],
-        styles: ["normal", "italic"],
-      },
-      { name: "Space Grotesk", provider: "google", weights: [400, 500, 600, 700] },
-      { name: "Geist", provider: "google", weights: [300, 400, 500, 600, 700] },
-      { name: "Geist Mono", provider: "google", weights: [400, 500] },
-    ],
-    defaults: {
-      fallbacks: {
-        "sans-serif": ["ui-sans-serif", "system-ui", "Segoe UI", "Helvetica Neue", "Arial"],
-        serif: ["ui-serif", "Georgia", "Cambria", "Times New Roman"],
-        monospace: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas"],
-      },
+      scrollBehaviorType: "auto",
     },
   },
   modules: [
     "@vueuse/nuxt",
     "@nuxtjs/color-mode",
-    "@nuxt/fonts",
     "@nuxt/image",
     "@nuxtjs/seo",
     "@tresjs/nuxt",
